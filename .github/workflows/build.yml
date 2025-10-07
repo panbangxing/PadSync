@@ -1,0 +1,36 @@
+name: build
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  nuitka:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install deps
+        run: |
+          python -m pip install -U pip
+          if exist requirements.txt ( pip install -r requirements.txt )
+          pip install nuitka
+
+      - name: Build with Nuitka
+        uses: Nuitka/Nuitka-Action@main
+        with:
+          main: main.py
+          onefile: false                  # 多文件目录（更容易处理 DLL）
+          enable-plugins: tk-inter        # Tkinter 项目需要启用该插件
+          follow-imports: true
+          include-data-dir: ./config=config
+          include-data-files: ./dlls/ViGEmClient.dll=ViGEmClient.dll
+          windows-console-mode: disable   # 关闭控制台窗口
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PadSync-dist
+          path: build/**                  # Nuitka-Action 默认把产物放到 build/

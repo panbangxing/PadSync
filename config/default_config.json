@@ -1,0 +1,24 @@
+{
+  "_comment": "PadSync 默认配置文件 - 完整版",
+  "gamepad_count": 2,
+  "gamepad_enabled": [
+    true,
+    true,
+    false,
+    false,
+    false,
+    false
+  ],
+  "lock_activation_time": 3.0,
+  "valve_bindings": {},
+  "dependency_status": {
+    "_comment": "依赖状态缓存（两个都是true才跳过检测）",
+    "ViGEmClient.dll": false,
+    "ViGEmBus_driver": false
+  },
+  "server_url": "http://101.201.253.199",
+  "_comment_dll_backup": "备用 DLL 下载地址（可选，用于自动修复）",
+  "_comment_vgamepad": "vgamepad 备用安装源（可选）",
+  "_comment_mirror": "PyPI 镜像地址（用于加速 pip 安装）",
+  "pip_mirror": "https://pypi.tuna.tsinghua.edu.cn/simple"
+}
